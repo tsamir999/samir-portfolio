@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: `%s · ${PROFILE.name}` },
   description: PROFILE.subheadline,
+  authors: [{ name: PROFILE.name }],
+  creator: PROFILE.name,
+  publisher: PROFILE.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

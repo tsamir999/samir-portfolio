@@ -2,6 +2,8 @@
   "name": "samir-portfolio",
   "version": "1.0.0",
   "private": true,
+  "author": "Samir Tamang",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

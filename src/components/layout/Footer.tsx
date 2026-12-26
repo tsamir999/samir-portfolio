@@ -49,7 +49,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row">
           <p>
-            © {PROFILE.year} {PROFILE.name}
+            © {PROFILE.year} · Designed and built by {PROFILE.name}
           </p>
           <p className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-emerald-500 motion-safe:animate-pulse" aria-hidden="true" />
