@@ -152,13 +152,13 @@ export function Contact() {
           <div className="panel rounded-glass p-7 sm:p-9">
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
               <Field id="name" label="Name" error={errors.name?.message}>
-                <input {...fieldProps("name")} autoComplete="name" placeholder="Your name" />
+                <input {...fieldProps("name")} autoComplete="name" maxLength={100} placeholder="Your name" />
               </Field>
               <Field id="email" label="Email" error={errors.email?.message}>
-                <input {...fieldProps("email")} type="email" autoComplete="email" placeholder="you@example.com" />
+                <input {...fieldProps("email")} type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" />
               </Field>
               <Field id="message" label="Message" error={errors.message?.message}>
-                <textarea {...fieldProps("message")} rows={5} placeholder="Tell me about your idea…" />
+                <textarea {...fieldProps("message")} rows={5} maxLength={5000} placeholder="Tell me about your idea…" />
               </Field>
 
               {/* Honeypot: humans never see or tick this. */}
