@@ -55,7 +55,8 @@ const AGENT_STATES = [
   { label: "Acting", command: "“Check the weather”", action: "tool call → weather" },
 ];
 
-const BARS = Array.from({ length: 36 }, (_, index) => 25 + Math.abs(Math.sin(index * 1.7)) * 75);
+// Whole numbers: long decimals get shortened by the browser and break hydration.
+const BARS = Array.from({ length: 36 }, (_, index) => Math.round(25 + Math.abs(Math.sin(index * 1.7)) * 75));
 
 function AgentPreview() {
   const { ref, step, pick } = useAutoStep(AGENT_STATES.length, 3200);

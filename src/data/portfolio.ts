@@ -110,7 +110,7 @@ export const EXPERIENCE = [
       "Architecting a local-first AI desktop assistant with voice interaction, tool automation, and an interactive orb interface.",
   },
   {
-    period: "2025 — Present",
+    period: "2026 — Present",
     title: "Bachelor's in Artificial Intelligence (3rd Year)",
     description:
       "Core focus on AI systems, LLMs, Python engineering, and full-stack database applications.",

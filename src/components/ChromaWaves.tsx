@@ -106,13 +106,12 @@ export function ChromaWaves({ className }: { className?: string }) {
 
     const applyTheme = () => {
       const light = document.documentElement.classList.contains("light");
-      const accent = getComputedStyle(document.documentElement).getPropertyValue(
-        light ? "--accent-light" : "--accent-dark",
-      );
-      gl.uniform3f(uniform("colorA"), ...hexToRgb(accent));
-      gl.uniform3f(uniform("colorB"), 0.62, 0.48, 0.98);
-      gl.uniform3f(uniform("colorC"), 0.18, 0.83, 0.75);
-      gl.uniform1f(uniform("strength"), light ? 0.32 : 0.42);
+      const styles = getComputedStyle(document.documentElement);
+      const read = (name: string) => styles.getPropertyValue(name);
+      gl.uniform3f(uniform("colorA"), ...hexToRgb(read(light ? "--accent-light" : "--accent-dark")));
+      gl.uniform3f(uniform("colorB"), ...hexToRgb(read("--wave-b")));
+      gl.uniform3f(uniform("colorC"), ...hexToRgb(read("--wave-c")));
+      gl.uniform1f(uniform("strength"), Number(read("--wave-strength")) || 0.4);
       sync();
     };
 
@@ -132,7 +131,7 @@ export function ChromaWaves({ className }: { className?: string }) {
     });
     visibility.observe(canvas);
     const themeObserver = new MutationObserver(applyTheme);
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-template"] });
     motion.addEventListener("change", sync);
     applyTheme();
     resize();

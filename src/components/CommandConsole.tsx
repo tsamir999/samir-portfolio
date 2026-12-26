@@ -5,12 +5,13 @@ import { Terminal, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { WAKE_EVENT } from "@/components/KaitoOrb";
+import { previewTemplate, resolveTemplate } from "@/config/templates";
 import { CONTACT, NAV_LINKS, PROJECTS, SKILLS, SOCIALS } from "@/data/portfolio";
 import { lockScroll, scrollToId } from "@/lib/scroll";
 import { EASE } from "@/lib/utils";
 
 const SECTIONS = [...NAV_LINKS.map((link) => link.id), "records"];
-const QUICK = ["help", "projects", "skills", "contact", "theme", "wake"];
+const QUICK = ["help", "projects", "skills", "contact", "theme", "template red", "template blue", "wake"];
 const WELCOME = ["Scripted site console (not an AI). Type `help` to see commands."];
 
 function Panel({ onClose }: { onClose: () => void }) {
@@ -46,7 +47,7 @@ function Panel({ onClose }: { onClose: () => void }) {
     const print = (...lines: string[]) => setLog((current) => [...current, `› ${raw.trim()}`, ...lines]);
 
     if (command === "help") {
-      print(`go <${SECTIONS.join("|")}>`, "projects · skills · contact · socials", "theme · wake · clear · exit");
+      print(`go <${SECTIONS.join("|")}>`, "projects · skills · contact · socials", "theme · template <red|blue> · wake · clear · exit");
     } else if (command.startsWith("go ") && SECTIONS.includes(command.slice(3))) {
       goTo(command.slice(3));
     } else if (command === "projects") {
@@ -61,6 +62,10 @@ function Panel({ onClose }: { onClose: () => void }) {
       const next = resolvedTheme === "light" ? "dark" : "light";
       setTheme(next);
       print(`Switched to ${next} mode.`);
+    } else if (command.startsWith("template ")) {
+      const id = resolveTemplate(command.slice(9));
+      if (id) previewTemplate(id);
+      print(id ? `Previewing ${id} in this tab.` : "Try `template red` or `template blue`.");
     } else if (command === "wake") {
       onClose();
       requestAnimationFrame(() => window.dispatchEvent(new Event(WAKE_EVENT)));

@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
+import { ChromeCross } from "@/components/ui/ChromeCross";
 import { MARQUEE } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -21,11 +22,11 @@ function Strip({ text, outline }: { text: string; outline?: boolean }) {
               <span
                 key={index}
                 className={cn(
-                  "px-6 font-display text-4xl font-bold whitespace-nowrap uppercase sm:text-6xl",
-                  outline && "outline-text",
+                  "flex items-center gap-10 pr-10 font-display text-4xl font-bold whitespace-nowrap uppercase sm:text-6xl",
                 )}
               >
-                {text} <span className="text-accent">✦</span>
+                <span className={cn(outline && "outline-text")}>{text}</span>
+                <ChromeCross className="size-[0.95em]" />
               </span>
             ))}
           </div>
