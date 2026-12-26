@@ -6,6 +6,7 @@ import { Check, Copy, LoaderCircle, Mail, MapPin } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { ChromaWaves } from "@/components/ChromaWaves";
 import { VaporType } from "@/components/VaporType";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -108,11 +109,12 @@ export function Contact() {
   });
 
   return (
-    <section id="contact" className="px-5 py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="contact" className="relative px-5 py-24">
+      <ChromaWaves className="opacity-50 [mask-image:linear-gradient(transparent,#000_30%,#000_70%,transparent)]" />
+      <div className="relative mx-auto max-w-6xl">
         <SectionHeading eyebrow="Contact" title="Let's build something." />
 
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <div className="panel rounded-glass flex flex-col gap-8 p-7 sm:p-9">
             <p className="inline-flex items-center gap-2 self-start rounded-full border border-line px-4 py-2 text-sm">
               <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />

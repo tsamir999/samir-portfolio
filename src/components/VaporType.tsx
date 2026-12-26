@@ -26,14 +26,16 @@ interface Particle {
 
 const ease = cubicBezier(...EASE);
 /** Room around the text for mist to drift in, in CSS pixels. */
-const PAD = 48;
+const PAD_Y = 48;
+/** No wider than the page gutter, so the canvas never causes sideways scroll. */
+const PAD_X = 20;
 const MAX_PARTICLES = 9000;
 
 function sampleGlyphs(root: HTMLElement, canvas: HTMLCanvasElement) {
   const box = root.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const width = box.width + PAD * 2;
-  const height = box.height + PAD * 2;
+  const width = box.width + PAD_X * 2;
+  const height = box.height + PAD_Y * 2;
   canvas.width = Math.ceil(width * dpr);
   canvas.height = Math.ceil(height * dpr);
   canvas.style.width = `${width}px`;
@@ -55,7 +57,7 @@ function sampleGlyphs(root: HTMLElement, canvas: HTMLCanvasElement) {
     }
     const text = word.textContent ?? "";
     const ascent = context.measureText(text).fontBoundingBoxAscent;
-    context.fillText(text, rect.left - box.left + PAD, rect.top - box.top + PAD + ascent);
+    context.fillText(text, rect.left - box.left + PAD_X, rect.top - box.top + PAD_Y + ascent);
   });
 
   const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
@@ -101,9 +103,16 @@ export function VaporType({ lines, play = true, duration = 1.6, className }: Vap
     let frame = 0;
     let cancelled = false;
 
+    const collapse = () => {
+      canvas.width = 0;
+      canvas.height = 0;
+      canvas.style.width = "0";
+      canvas.style.height = "0";
+    };
+
     const finish = () => {
       cancelAnimationFrame(frame);
-      canvas.width = 0;
+      collapse();
       setPhase("done");
     };
 
@@ -145,7 +154,7 @@ export function VaporType({ lines, play = true, duration = 1.6, className }: Vap
         // Crossfade to the crisp text near the end.
         if (overall >= 0.85) setPhase("done");
         if (elapsed < duration + 0.5) frame = requestAnimationFrame(draw);
-        else canvas.width = 0;
+        else collapse();
       };
 
       frame = requestAnimationFrame(draw);
@@ -192,7 +201,7 @@ export function VaporType({ lines, play = true, duration = 1.6, className }: Vap
           "pointer-events-none absolute transition-opacity duration-500",
           shown === "done" && "opacity-0",
         )}
-        style={{ left: -PAD, top: -PAD }}
+        style={{ left: -PAD_X, top: -PAD_Y }}
       />
     </span>
   );

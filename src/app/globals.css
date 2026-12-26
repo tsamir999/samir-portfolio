@@ -221,6 +221,21 @@ html.light {
   );
 }
 
+/* Accent ring that follows the pointer around a card's edge. */
+.spotlight-edge {
+  padding: 1px;
+  background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 0%), var(--accent), transparent 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.vinyl {
+  background: repeating-radial-gradient(circle, #15161a 0 2px, #3a3d47 2px 3px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 30%, transparent);
+}
+
 /* Custom cursor (class is only set on fine-pointer, motion-enabled devices) */
 html.has-cursor,
 html.has-cursor * {

@@ -124,23 +124,43 @@ export const EXPERIENCE = [
 ];
 
 export const CONTACT = {
-  email: "[YOUR_EMAIL]", // PLACEHOLDER
+  email: "samirtamangnexus@gmail.com",
   location: PROFILE.location,
 };
 
-/** PLACEHOLDER: paste full profile URLs. Empty entries render as inactive. */
+/** Entries with an empty href stay hidden until you paste a URL. */
 export const SOCIALS = [
-  { label: "GitHub", href: "" },
-  { label: "LinkedIn", href: "" },
-  { label: "Instagram", href: "" },
-  { label: "X", href: "" },
+  { label: "GitHub", href: "https://github.com/tsamir999" },
+  { label: "Instagram", href: "https://www.instagram.com/_samquan.7/" },
+  { label: "LinkedIn", href: "" }, // PLACEHOLDER
 ];
 
-/** PLACEHOLDER: replace with your own tracks. `url` is optional. */
-export const SONGS: { title: string; artist: string; url?: string }[] = [
-  { title: "Your Track One", artist: "Artist Name", url: "" },
-  { title: "Your Track Two", artist: "Artist Name", url: "" },
-  { title: "Your Track Three", artist: "Artist Name", url: "" },
+export interface Song {
+  title: string;
+  artist: string;
+  /** Spotify track page. */
+  url: string;
+  /** Cover art served by Spotify. */
+  cover: string;
+}
+
+const track = (title: string, artist: string, id: string, image: string): Song => ({
+  title,
+  artist,
+  url: `https://open.spotify.com/track/${id}`,
+  cover: `https://i.scdn.co/image/ab67616d00001e02${image}`,
+});
+
+export const SONGS: Song[] = [
+  track("Always Somewhere", "Scorpions", "6e0fSmFcJ7dQb0wFSOUeSU", "ab9ec104e0f9c1e420e8bf89"),
+  track("Vienna", "Billy Joel", "4U45aEWtQhrm8A5mxPaFZ7", "6ce61113662ecf693b605ee5"),
+  track("In a Broken Dream", "Rod Stewart, Python Lee Jackson", "0Td7xaK000gEdP06n6aSi7", "e83e226f206edceb1bf7eb38"),
+  track("Lover, You Should've Come Over", "Jeff Buckley", "6Jv7kjGkhY2fT4yuBF3aTz", "afc2d1d2c8703a10aeded0af"),
+  track("Everybody Here Wants You", "Jeff Buckley", "2bcvooA6HEmVUneEGJnNZD", "488ec830a779ebab921a705c"),
+  track("The End Of The World", "SIENNA SPIRO", "5TD9DWILo3k2FG7GmxyXML", "30f4e9f1df826d5d2da6af34"),
+  track("Do I Wanna Know?", "Arctic Monkeys", "5FVd6KXrgO9B3JPmC8OPst", "4ae1c4c5c45aabe565499163"),
+  track("Lovesong", "Adele", "1KpLYVqnB135VCNbdLymNx", "827945d7638c464bca9fc647"),
+  track("Like a Tattoo", "Sade", "4PEGwWH4tL6H7dGl4uVSPg", "ee65bbd54f993b5f01d5c511"),
 ];
 
 export const NAV_LINKS = [

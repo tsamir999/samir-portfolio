@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import type { CSSProperties, ReactNode } from "react";
+import { CommandConsole } from "@/components/CommandConsole";
+import { KaitoOrb } from "@/components/KaitoOrb";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Preloader } from "@/components/layout/Preloader";
@@ -82,6 +84,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Navbar />
             <main id="main">{children}</main>
             <Footer />
+            <CommandConsole />
+            <KaitoOrb />
             <CustomCursor />
             <NoiseOverlay />
           </SmoothScrollProvider>

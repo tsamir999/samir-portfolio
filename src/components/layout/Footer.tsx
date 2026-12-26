@@ -7,7 +7,7 @@ import { handleAnchor } from "@/lib/scroll";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line px-5 pt-16 pb-8">
+    <footer className="border-t border-line px-5 pt-16 pb-24">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
