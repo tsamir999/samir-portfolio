@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#070709" },
+    { media: "(prefers-color-scheme: dark)", color: "#08090C" },
     { media: "(prefers-color-scheme: light)", color: "#F5F6F8" },
   ],
 };
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: skipIntro }} />
         <noscript>
-          <style>{`.preloader{display:none!important}.hero-reveal,main [style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.preloader{display:none!important}.vapor-text{opacity:1!important}.hero-reveal,main [style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
       <body className="font-sans antialiased">

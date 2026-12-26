@@ -51,6 +51,8 @@ export interface Project {
   category: ProjectCategory;
   tagline: string;
   badge?: string;
+  /** Which coded UI preview the card and modal show. */
+  preview?: "agent" | "booking";
   highlightsLabel: string;
   highlights: string[];
   stack: string[];
@@ -67,6 +69,7 @@ export const PROJECTS: Project[] = [
     category: "AI & Systems",
     tagline: "Jarvis-inspired local AI desktop companion built to execute tasks, not just chat.",
     badge: "In Active Development",
+    preview: "agent",
     highlightsLabel: "Scope — in active development",
     highlights: [
       "Local LLM inference with Ollama and Qwen3",
@@ -83,6 +86,7 @@ export const PROJECTS: Project[] = [
     title: "Hotel Booking",
     subtitle: "Management System",
     category: "Full-Stack",
+    preview: "booking",
     tagline: "End-to-end academic web platform built for real booking workflows and backend reliability.",
     highlightsLabel: "Highlights",
     highlights: [
@@ -100,20 +104,20 @@ export const PROJECTS: Project[] = [
 
 export const EXPERIENCE = [
   {
-    period: "2025 — Present",
-    title: "Independent Builder — KAITO",
+    period: "2026 — Present",
+    title: "Independent Builder — KAITO (Personal AI Desktop Assistant)",
     description:
       "Architecting a local-first AI desktop assistant with voice interaction, tool automation, and an interactive orb interface.",
   },
   {
-    period: "2024 — Present",
+    period: "2025 — Present",
     title: "Bachelor's in Artificial Intelligence (3rd Year)",
     description:
       "Core focus on AI systems, LLMs, Python engineering, and full-stack database applications.",
   },
   {
-    period: "2024",
-    title: "Academic Engineering — Full-Stack Web Systems",
+    period: "2025",
+    title: "Academic Engineering — Full-Stack Web Systems (Hotel Booking Management System)",
     description:
       "Delivered the Hotel Booking Management System using Flask MVC, MySQL pooling, PDF generation, and SMTP workflows.",
   },

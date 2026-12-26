@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-display text-3xl font-bold">{PROFILE.monogram}</p>
-            <p className="mt-3 max-w-xs text-sm text-muted">{PROFILE.tagline}</p>
+            <p className="mt-3 max-w-xs text-sm text-body">{PROFILE.tagline}</p>
           </div>
 
           <nav aria-label="Footer">

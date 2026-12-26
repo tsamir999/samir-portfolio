@@ -53,7 +53,7 @@ export function Navbar() {
                 <a
                   href={`#${id}`}
                   onClick={handleAnchor(id)}
-                  className="rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-fg"
+                  className="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:text-fg"
                 >
                   {label}
                 </a>

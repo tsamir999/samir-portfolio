@@ -2,7 +2,6 @@
 
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
-import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EXPERIENCE } from "@/data/portfolio";
 import { EASE } from "@/lib/utils";
@@ -36,11 +35,11 @@ export function Experience() {
                   aria-hidden="true"
                   className="absolute top-8 -left-8 size-3.5 rounded-full border-2 border-accent bg-bg sm:-left-12"
                 />
-                <GlassCard className="p-6">
-                  <p className="font-mono text-xs text-accent">{entry.period}</p>
+                <div className="panel rounded-glass p-6">
+                  <p className="font-mono text-xs text-muted">{entry.period}</p>
                   <h3 className="mt-2 font-display text-xl font-semibold">{entry.title}</h3>
-                  <p className="mt-2 text-muted">{entry.description}</p>
-                </GlassCard>
+                  <p className="mt-2 text-body">{entry.description}</p>
+                </div>
               </motion.li>
             ))}
           </ol>

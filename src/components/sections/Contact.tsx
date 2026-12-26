@@ -6,7 +6,7 @@ import { Check, Copy, LoaderCircle, Mail, MapPin } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { GlassCard } from "@/components/ui/GlassCard";
+import { VaporType } from "@/components/VaporType";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { CONTACT, PROFILE } from "@/data/portfolio";
@@ -113,7 +113,7 @@ export function Contact() {
         <SectionHeading eyebrow="Contact" title="Let's build something." />
 
         <div className="grid gap-5 lg:grid-cols-2">
-          <GlassCard className="flex flex-col gap-8 p-7 sm:p-9">
+          <div className="panel rounded-glass flex flex-col gap-8 p-7 sm:p-9">
             <p className="inline-flex items-center gap-2 self-start rounded-full border border-line px-4 py-2 text-sm">
               <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
               {PROFILE.availability}
@@ -145,9 +145,9 @@ export function Contact() {
               <h3 className="eyebrow mb-3">Elsewhere</h3>
               <SocialLinks />
             </div>
-          </GlassCard>
+          </div>
 
-          <GlassCard className="p-7 sm:p-9">
+          <div className="panel rounded-glass p-7 sm:p-9">
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
               <Field id="name" label="Name" error={errors.name?.message}>
                 <input {...fieldProps("name")} autoComplete="name" placeholder="Your name" />
@@ -177,15 +177,16 @@ export function Contact() {
               </button>
 
               <div aria-live="polite">
-                {status && (
-                  <p className={`flex gap-2 text-sm ${status.type === "success" ? "text-success" : "text-danger"}`}>
-                    {status.type === "success" && <Check className="size-4 shrink-0" aria-hidden="true" />}
-                    {status.text}
-                  </p>
+                {status?.type === "success" && (
+                  <div className="flex items-start gap-2 text-base font-medium text-success">
+                    <Check className="mt-1 size-4 shrink-0" aria-hidden="true" />
+                    <VaporType lines={[status.text]} className="flex-1" />
+                  </div>
                 )}
+                {status?.type === "error" && <p className="text-sm text-danger">{status.text}</p>}
               </div>
             </form>
-          </GlassCard>
+          </div>
         </div>
       </div>
 

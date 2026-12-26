@@ -25,7 +25,7 @@ export function Philosophy() {
           { width: "84%", height: "64svh", borderRadius: 40 },
           { width: "100%", height: "100svh", borderRadius: 0, ease: "none", duration: 1 },
         )
-        .fromTo("[data-word]", { opacity: 0.14 }, { opacity: 1, ease: "none", stagger: 0.08 }, 0.25);
+        .fromTo("[data-word]", { "--lit": 0 }, { "--lit": 1, ease: "none", stagger: 0.08 }, 0.25);
 
       return () => section.current?.style.removeProperty("height");
     });
@@ -38,7 +38,7 @@ export function Philosophy() {
       <div className="sticky top-0 flex min-h-svh items-center justify-center overflow-hidden">
         <div
           ref={panel}
-          className="glass rounded-glass flex min-h-[64svh] w-[92%] items-center justify-center px-6 py-16"
+          className="panel rounded-glass flex min-h-[64svh] w-[92%] items-center justify-center px-6 py-16"
         >
           <p className="max-w-4xl text-center font-display text-[clamp(1.6rem,4.2vw,3.5rem)] leading-tight font-medium">
             {PHILOSOPHY.split(" ").map((word, index) => (

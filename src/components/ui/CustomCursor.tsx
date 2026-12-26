@@ -14,8 +14,8 @@ export function CustomCursor() {
 function Cursor() {
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const ringX = useSpring(x, { stiffness: 300, damping: 28, mass: 0.6 });
-  const ringY = useSpring(y, { stiffness: 300, damping: 28, mass: 0.6 });
+  const ringX = useSpring(x, { stiffness: 320, damping: 34, mass: 0.6 });
+  const ringY = useSpring(y, { stiffness: 320, damping: 34, mass: 0.6 });
   const [mode, setMode] = useState<"default" | "hover" | "view">("default");
   const [visible, setVisible] = useState(false);
 
@@ -30,7 +30,8 @@ function Cursor() {
     };
     const onOver = (event: PointerEvent) => {
       const target = event.target as Element;
-      if (target.closest('[data-cursor="view"]')) setMode("view");
+      if (target.closest("[data-preview-control]")) setMode("hover");
+      else if (target.closest('[data-cursor="view"]')) setMode("view");
       else if (target.closest("a, button, input, textarea")) setMode("hover");
       else setMode("default");
     };

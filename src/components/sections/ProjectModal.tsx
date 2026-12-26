@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Check, X } from "lucide-react";
 import { useEffect, useRef, type KeyboardEvent } from "react";
+import { ProjectPreview } from "@/components/previews/ProjectPreview";
 import type { Project } from "@/data/portfolio";
 import { lockScroll } from "@/lib/scroll";
 import { EASE } from "@/lib/utils";
@@ -94,12 +95,18 @@ export function ProjectModal({ project, index, onClose }: ProjectModalProps) {
             {project.badge}
           </p>
         )}
-        <p className="mt-4 text-lg">{project.tagline}</p>
+        <p className="mt-4 text-lg text-body">{project.tagline}</p>
+
+        {project.preview && (
+          <div className="mt-6">
+            <ProjectPreview kind={project.preview} />
+          </div>
+        )}
 
         <h4 className="eyebrow mt-8 mb-4">{project.highlightsLabel}</h4>
         <ul className="space-y-2.5">
           {project.highlights.map((highlight) => (
-            <li key={highlight} className="flex gap-3 text-muted">
+            <li key={highlight} className="flex gap-3 text-body">
               <Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden="true" />
               {highlight}
             </li>

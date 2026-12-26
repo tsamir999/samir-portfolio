@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useState, type PointerEvent } from "react";
+import { ProjectPreview } from "@/components/previews/ProjectPreview";
 import { ProjectModal } from "@/components/sections/ProjectModal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PROJECTS, type Project, type ProjectCategory } from "@/data/portfolio";
@@ -17,14 +18,18 @@ const numberOf = (project: Project) => pad(PROJECTS.indexOf(project) + 1);
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   const canTilt = useMediaQuery("(pointer: fine) and (prefers-reduced-motion: no-preference)");
-  const rotateX = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
-  const rotateY = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
+  const rotateX = useSpring(useMotionValue(0), { stiffness: 220, damping: 32 });
+  const rotateY = useSpring(useMotionValue(0), { stiffness: 220, damping: 32 });
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    // Feeds the spotlight glare.
+    card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${event.clientY - rect.top}px`);
     if (!canTilt) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    rotateX.set(((event.clientY - rect.top) / rect.height - 0.5) * -5);
-    rotateY.set(((event.clientX - rect.left) / rect.width - 0.5) * 5);
+    rotateX.set(((event.clientY - rect.top) / rect.height - 0.5) * -4);
+    rotateY.set(((event.clientX - rect.left) / rect.width - 0.5) * 4);
   };
 
   const reset = () => {
@@ -38,8 +43,13 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       onPointerMove={onPointerMove}
       onPointerLeave={reset}
       style={{ rotateX, rotateY, transformPerspective: 1000 }}
-      className="glass rounded-glass group relative flex h-full flex-col p-7 transition-colors focus-within:border-accent hover:border-accent sm:p-9"
+      className="glass rounded-glass group relative flex h-full flex-col p-5 transition-colors focus-within:border-accent hover:border-accent sm:p-7"
     >
+      <span
+        aria-hidden="true"
+        className="spotlight rounded-glass pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+
       <div className="flex items-start justify-between gap-4">
         <p className="font-mono text-sm text-muted">
           <span className="text-accent">{numberOf(project)}</span> / {pad(PROJECTS.length)}
@@ -51,17 +61,23 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         )}
       </div>
 
-      <h3 className="mt-10 font-display text-3xl font-semibold">
+      {project.preview && (
+        <div className="pointer-events-none relative z-10 mt-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.02]">
+          <ProjectPreview kind={project.preview} />
+        </div>
+      )}
+
+      <h3 className="mt-7 font-display text-3xl font-semibold">
         <button type="button" onClick={onOpen} aria-haspopup="dialog" className="text-left after:absolute after:inset-0">
           {project.title}
           <span className="block text-xl font-normal text-muted">{project.subtitle}</span>
         </button>
       </h3>
-      <p className="mt-4 text-muted">{project.tagline}</p>
+      <p className="mt-4 text-body">{project.tagline}</p>
 
       <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
         {project.stack.map((tech) => (
-          <li key={tech} className="rounded-full border border-line px-3 py-1 font-mono text-xs">
+          <li key={tech} className="rounded-full bg-surface px-3 py-1 font-mono text-xs text-body">
             {tech}
           </li>
         ))}
@@ -85,7 +101,7 @@ export function Projects() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Work" title="Selected Projects" />
 
-        <div role="group" aria-label="Filter projects" className="glass mb-8 inline-flex flex-wrap gap-1 rounded-full p-1">
+        <div role="group" aria-label="Filter projects" className="panel mb-8 inline-flex flex-wrap gap-1 rounded-full p-1">
           {FILTERS.map((item) => (
             <button
               key={item}
@@ -94,7 +110,7 @@ export function Projects() {
               onClick={() => setFilter(item)}
               className={cn(
                 "relative rounded-full px-4 py-2 text-sm transition-colors",
-                filter === item ? "text-on-accent" : "text-muted hover:text-fg",
+                filter === item ? "text-on-accent" : "text-body hover:text-fg",
               )}
             >
               {filter === item && (
@@ -111,6 +127,7 @@ export function Projects() {
               <motion.li
                 key={project.id}
                 layout
+                className="min-w-0"
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}

@@ -17,8 +17,8 @@ export const TEMPLATES: Record<TemplateId, Template> = {
   "obsidian-glass": {
     blur: "24px",
     radius: "1.5rem",
-    accent: { dark: "#5B8DEF", light: "#2563EB" },
-    onAccent: { dark: "#070709", light: "#FFFFFF" },
+    accent: { dark: "#60A5FA", light: "#2563EB" },
+    onAccent: { dark: "#0B1120", light: "#FFFFFF" },
     backdrop: "aurora",
   },
   "frosted-minimal": {
