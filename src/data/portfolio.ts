@@ -42,7 +42,7 @@ export const SKILLS = [
   },
 ];
 
-export type ProjectCategory = "AI & Systems" | "Full-Stack";
+export type ProjectCategory = "AI & Systems" | "Full-Stack" | "Design & Motion";
 
 export interface Project {
   id: string;
@@ -53,6 +53,10 @@ export interface Project {
   badge?: string;
   /** Which coded UI preview the card and modal show. */
   preview?: "agent" | "booking";
+  /** Screenshot shown instead of a coded preview; the card then spans the full width. */
+  image?: { src: string; alt: string };
+  /** Clicking the card opens `links.live` straight away instead of the details popup. */
+  direct?: boolean;
   highlightsLabel: string;
   highlights: string[];
   stack: string[];
@@ -62,6 +66,20 @@ export interface Project {
 
 /** Add new projects to this array; numbering and filters update automatically. */
 export const PROJECTS: Project[] = [
+  {
+    id: "exhibit",
+    title: "Exhibition",
+    subtitle: "Interactive Design Showcase",
+    category: "Design & Motion",
+    tagline: "Six interactive pieces and a few studies in black and chrome: design you can move and touch.",
+    badge: "New",
+    image: { src: "/projects/exhibit.jpg", alt: "Opening screen of Samir's interactive exhibition" },
+    direct: true,
+    highlightsLabel: "Highlights",
+    highlights: ["Six interactive pieces", "Four poster studies", "Black and chrome art direction"],
+    stack: ["TypeScript", "Vite", "Canvas", "Lenis"],
+    links: { live: "https://samir-exhibit.netlify.app" },
+  },
   {
     id: "kaito",
     title: "KAITO",

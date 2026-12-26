@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { useState, type PointerEvent } from "react";
 import { ProjectPreview } from "@/components/previews/ProjectPreview";
 import { ProjectModal } from "@/components/sections/ProjectModal";
@@ -11,7 +12,7 @@ import { useMediaQuery } from "@/lib/hooks";
 import { cn, EASE } from "@/lib/utils";
 
 type Filter = "All" | ProjectCategory;
-const FILTERS: Filter[] = ["All", "AI & Systems", "Full-Stack"];
+const FILTERS: Filter[] = ["All", "AI & Systems", "Full-Stack", "Design & Motion"];
 
 const pad = (value: number) => String(value).padStart(2, "0");
 const numberOf = (project: Project) => pad(PROJECTS.indexOf(project) + 1);
@@ -20,6 +21,14 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
   const canTilt = useMediaQuery("(pointer: fine) and (prefers-reduced-motion: no-preference)");
   const rotateX = useSpring(useMotionValue(0), { stiffness: 220, damping: 32 });
   const rotateY = useSpring(useMotionValue(0), { stiffness: 220, damping: 32 });
+  const directUrl = project.direct ? project.links?.live : undefined;
+  const titleClass = "text-left after:absolute after:inset-0";
+  const heading = (
+    <>
+      {project.title}
+      <span className="block text-xl font-normal text-muted">{project.subtitle}</span>
+    </>
+  );
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     const card = event.currentTarget;
@@ -61,32 +70,53 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         )}
       </div>
 
-      {project.preview && (
-        <div className="pointer-events-none relative z-10 mt-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.02]">
-          <ProjectPreview kind={project.preview} />
+      <div className={cn(project.image ? "md:grid md:grid-cols-[1.35fr_1fr] md:items-center md:gap-8" : "flex flex-1 flex-col")}>
+        {project.preview && (
+          <div className="pointer-events-none relative z-10 mt-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.02]">
+            <ProjectPreview kind={project.preview} />
+          </div>
+        )}
+        {project.image && (
+          <div className="pointer-events-none relative z-10 mt-5 aspect-video overflow-hidden rounded-xl border border-line">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              fill
+              sizes="(min-width: 768px) 640px, 90vw"
+              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-105"
+            />
+          </div>
+        )}
+
+        <div className="flex flex-1 flex-col">
+          <h3 className="mt-7 font-display text-3xl font-semibold">
+            {directUrl ? (
+              <a href={directUrl} target="_blank" rel="noopener noreferrer" className={titleClass}>
+                {heading}
+                <span className="sr-only"> (opens the site in a new tab)</span>
+              </a>
+            ) : (
+              <button type="button" onClick={onOpen} aria-haspopup="dialog" className={titleClass}>
+                {heading}
+              </button>
+            )}
+          </h3>
+          <p className="mt-4 text-body">{project.tagline}</p>
+
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
+            {project.stack.map((tech) => (
+              <li key={tech} className="rounded-full bg-surface px-3 py-1 font-mono text-xs text-body">
+                {tech}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-auto flex items-center gap-1.5 pt-8 text-sm font-medium" aria-hidden="true">
+            {directUrl ? "Visit the site" : "View details"}
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </p>
         </div>
-      )}
-
-      <h3 className="mt-7 font-display text-3xl font-semibold">
-        <button type="button" onClick={onOpen} aria-haspopup="dialog" className="text-left after:absolute after:inset-0">
-          {project.title}
-          <span className="block text-xl font-normal text-muted">{project.subtitle}</span>
-        </button>
-      </h3>
-      <p className="mt-4 text-body">{project.tagline}</p>
-
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
-        {project.stack.map((tech) => (
-          <li key={tech} className="rounded-full bg-surface px-3 py-1 font-mono text-xs text-body">
-            {tech}
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-auto flex items-center gap-1.5 pt-8 text-sm font-medium" aria-hidden="true">
-        View details
-        <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </p>
+      </div>
     </motion.article>
   );
 }
@@ -101,7 +131,7 @@ export function Projects() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Work" title="Selected Projects" />
 
-        <div role="group" aria-label="Filter projects" className="panel mb-8 inline-flex flex-wrap gap-1 rounded-full p-1">
+        <div role="group" aria-label="Filter projects" className="panel mb-8 inline-flex flex-wrap gap-1 rounded-3xl p-1 sm:rounded-full">
           {FILTERS.map((item) => (
             <button
               key={item}
@@ -127,7 +157,7 @@ export function Projects() {
               <motion.li
                 key={project.id}
                 layout
-                className="min-w-0"
+                className={cn("min-w-0", project.image && "md:col-span-2")}
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
